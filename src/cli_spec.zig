@@ -385,8 +385,10 @@ fn usageError(c: *Ctx, usage: []const u8, try_cmd: []const u8, msg: []const u8) 
         const extra: usize = if (line.items.len == 0) word.len else word.len + 1;
         if (line.items.len > 0 and line.items.len + extra > 75) {
             c.errOutf("│ {s}", .{line.items});
-            var pad: usize = 75 - line.items.len;
-            while (pad > 0) : (pad -= 1) c.errOut(" ");
+            if (line.items.len < 75) {
+                var pad: usize = 75 - line.items.len;
+                while (pad > 0) : (pad -= 1) c.errOut(" ");
+            }
             c.errOut(" │\n");
             line.clearRetainingCapacity();
         }
@@ -395,8 +397,10 @@ fn usageError(c: *Ctx, usage: []const u8, try_cmd: []const u8, msg: []const u8) 
     }
     if (line.items.len > 0 or msg.len == 0) {
         c.errOutf("│ {s}", .{line.items});
-        var pad: usize = 75 - line.items.len;
-        while (pad > 0) : (pad -= 1) c.errOut(" ");
+        if (line.items.len < 75) {
+            var pad: usize = 75 - line.items.len;
+            while (pad > 0) : (pad -= 1) c.errOut(" ");
+        }
         c.errOut(" │\n");
     }
     c.errOut("└─────────────────────────────────────────────────────────────────────────────┘\n");
