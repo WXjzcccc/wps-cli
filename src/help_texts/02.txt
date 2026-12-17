@@ -1,0 +1,12 @@
+                                                                               
+ Usage: wps doctor [OPTIONS]                                                   
+                                                                               
+ 诊断环境                                                                      
+                                                                               
+ 默认人类友好输出。``--report`` 输出脱敏 markdown，便于反馈 bug。              
+                                                                               
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --report        <bool>  输出可粘贴到 GitHub Issue 的脱敏 markdown 报告      │
+│ --help          <bool>  Show this message and exit.                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+

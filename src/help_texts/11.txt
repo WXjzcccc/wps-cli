@@ -1,0 +1,19 @@
+                                                                               
+ Usage: wps writer page-setup [OPTIONS] {file}                                 
+                                                                               
+ 设置页面布局                                                                  
+                                                                               
+┌─ Arguments ─────────────────────────────────────────────────────────────────┐
+│ *    file      <str>  文档路径 [required]                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --width                  <float>  纸张宽度 mm [default: 210]                │
+│ --height                 <float>  纸张高度 mm [default: 297]                │
+│ --margin-top             <float>  上边距 mm [default: 25.4]                 │
+│ --margin-bottom          <float>  下边距 mm [default: 25.4]                 │
+│ --margin-left            <float>  左边距 mm [default: 31.75]                │
+│ --margin-right           <float>  右边距 mm [default: 31.75]                │
+│ --json           -j      <bool>   JSON 输出                                 │
+│ --help                   <bool>   Show this message and exit.               │
+└─────────────────────────────────────────────────────────────────────────────┘
+

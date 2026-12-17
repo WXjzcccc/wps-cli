@@ -1,0 +1,11 @@
+.{
+    .name = .wps_cli,
+    .version = "0.2.0",
+    .fingerprint = 0x252a31dfec3ff793,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

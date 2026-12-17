@@ -1,0 +1,16 @@
+                                                                               
+ Usage: wps calc cell-formula [OPTIONS] {file} {ref} {formula}                 
+                                                                               
+ 设置公式（拒绝 SHELL/DDE/HYPERLINK 等危险函数）                               
+                                                                               
+┌─ Arguments ─────────────────────────────────────────────────────────────────┐
+│ *    file         <str>  文件路径 [required]                                │
+│ *    ref          <str>  单元格引用 [required]                              │
+│ *    formula      <str>  公式，如 =SUM(A1:A10) [required]                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --sheet  -s      <str>   工作表名                                           │
+│ --json   -j      <bool>  JSON 输出                                          │
+│ --help           <bool>  Show this message and exit.                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+

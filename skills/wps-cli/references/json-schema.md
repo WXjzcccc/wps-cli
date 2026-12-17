@@ -50,36 +50,16 @@
 |--------|------|---------------|
 | 0 | 成功 | 继续下一步 |
 | 1 | 通用错误 | 查看 message 和 suggestion |
+| 2 | 命令行用法错误 | 查看 --help 修正命令 |
 | 10 | WPS 未安装/未检测到 | 引导用户安装 WPS Office 2019+ |
-| 11 | 会话管理失败 | 重试或重启 wps resident |
+| 11 | 会话管理失败 | 重试该操作 |
 | 20 | 文件操作失败（路径、权限） | 检查文件权限和路径 |
 | 21 | 文件不存在 | 确认文件路径，建议用户提供正确路径 |
 | 30 | COM 调用失败 | 运行 wps doctor 诊断 |
 | 40 | 不支持的格式 | 检查文件扩展名是否在支持列表中 |
 | 50 | 参数校验失败 | 修正参数后重试 |
 | 60 | 操作超时 | 增加超时时间或检查 WPS 是否卡死 |
-| 61 | 批量操作部分失败 | 查看 per-step 结果获取具体失败项 |
-
-## 批量命令输出格式
-
-```json
-{
-  "success": false,
-  "command": "batch",
-  "data": {
-    "steps": [
-      {"index": 0, "success": true, "command": "writer.replace", "result": {"replaced": 3}},
-      {"index": 1, "success": false, "command": "calc.cell-set", "error": {"type": "ValidationError", "message": "..."}},
-      {"index": 2, "success": true, "command": "calc.cell-formula", "result": {"ref": "A1"}}
-    ],
-    "summary": {"total": 3, "succeeded": 2, "failed": 1}
-  }
-}
-```
-
-- 默认继续执行（continue-on-error），单条失败不影响后续
-- 使用 `--stop-on-error` / `-s` 切换为遇错停止
-- `summary` 提供快速统计，`steps` 提供逐条详情
+| 61 | 批量操作部分失败 | 检查失败的具体文件/步骤 |
 
 ## 错误信息脱敏
 

@@ -1,0 +1,17 @@
+                                                                               
+ Usage: wps impress text-set [OPTIONS] {file}                                  
+                                                                               
+ 设置幻灯片文本                                                                
+                                                                               
+┌─ Arguments ─────────────────────────────────────────────────────────────────┐
+│ *    file      <str>  文件路径 [required]                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ *  --slide        -s      <int>   幻灯片编号 [required]                     │
+│    --placeholder  -p      <str>   占位符: title/body/subtitle               │
+│                                   [default: title]                          │
+│ *  --text         -t      <str>   文本内容 [required]                       │
+│    --json         -j      <bool>  JSON 输出                                 │
+│    --help                 <bool>  Show this message and exit.               │
+└─────────────────────────────────────────────────────────────────────────────┘
+

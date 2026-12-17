@@ -1,14 +1,12 @@
 # WPS CLI
 
-[![Python](https://img.shields.io/badge/python-%3E%3D3.10-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Commands](https://img.shields.io/badge/commands-76-important)]()
+[![Zig](https://img.shields.io/badge/zig-%3E%3D0.17.1-F7A41D?logo=zig&logoColor=white)](https://ziglang.org)
+[![Commands](https://img.shields.io/badge/commands-36-important)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)]()
 [![WPS](https://img.shields.io/badge/requires-WPS%20Office%202019%2B-C00000)]()
-[![PyPI](https://img.shields.io/pypi/v/wps-cli)](https://pypi.org/project/wps-cli/)
-[![Downloads](https://img.shields.io/pypi/dm/wps-cli)](https://pypi.org/project/wps-cli/)
 
-Drive WPS Office from the terminal — real formatting, real layout, 76 commands.
+Drive WPS Office from the terminal — real formatting, real layout, 36 commands.
 
 > Not "guess what you see" — **what you see is what you get**. Don't simulate the file format, just drive the actual WPS engine.
 
@@ -20,12 +18,12 @@ Drive WPS Office from the terminal — real formatting, real layout, 76 commands
 
 ## Why
 
-If you've ever generated Chinese Word documents with `python-docx`, you've probably hit moments like these:
+If you've ever generated Chinese Word documents with a library that only parses and assembles XML, you've probably hit moments like these:
 
 - The code says "**SimSun**" but the file opens as **Calibri**.
 - English-only field names mangle Chinese paragraph layout — every indent feels like a roll of the dice.
 - Table borders disappear after merging cells; headers and footers refuse to cooperate.
-- `openpyxl` writes a formula, but Excel won't compute it; conditional formatting is a saga.
+- You write a formula, but Excel won't compute it; conditional formatting is a saga.
 
 These libraries fundamentally **parse and assemble XML file formats**. They don't know how the font will actually render in WPS, so they can't guarantee the final output.
 
@@ -41,22 +39,28 @@ When you set "Heiti, size 3, bold," it actually executes that operation inside W
 |---|---|---|
 | **100% formatting fidelity** | Not parsing files — directly commanding the WPS engine | What you see is what you get |
 | **AI Agent native** | All commands support `--json` with a unified schema | Built for LLM agents and automation pipelines |
-| **One tool for four apps** | Writer / Calc / Impress / PDF, 76 commands | Office automation in one place |
+| **One tool for four apps** | Writer / Calc / Impress / PDF, 36 commands | Office automation in one place |
 
 ---
 
-## Install
+## Build & Install
 
-**Requirements**: Windows 10/11 · WPS Office 2019+ · Python 3.10+
+**Requirements**: Windows 10/11 · WPS Office 2019+ · Zig 0.17.1+ (build time only)
 
 ```bash
-pip install wps-cli
+git clone https://github.com/WXjzcccc/wps-cli.git
+cd wps-cli
+zig build --release=fast
 ```
+
+The binary is written to `zig-out/bin/wps.exe`. Add that directory to your `PATH` to invoke `wps` directly:
 
 ```bash
 # Verify install
 wps doctor
 ```
+
+The project has no Python or other third-party runtime dependencies — only the Zig standard library and the Windows COM libraries (ole32 / oleaut32).
 
 ---
 
@@ -88,13 +92,6 @@ wps
 │   ├── image-insert
 │   ├── page-setup
 │   ├── style-apply
-│   ├── merge       ★ Template merge: {{key}} placeholder replacement
-│   ├── view        ★ Semantic views: summary / issues / outline / annotated / stats
-│   ├── validate    ★ Document validation: spelling / links / field integrity
-│   ├── refresh     ★ Refresh fields: TOC / PAGE / cross-references
-│   ├── formfield-* ★ Form fields: list / get / set
-│   ├── contentcontrol-* ★ Content controls: list / set
-│   ├── get         ★ Path addressing: /section[1]/paragraph[3]
 │   └── export-pdf
 ├── calc            Excel spreadsheets
 │   ├── new / info
@@ -102,22 +99,11 @@ wps
 │   ├── cell-get / cell-set / cell-range / cell-formula
 │   ├── chart-create
 │   ├── sort
-│   ├── view        ★ Semantic views: summary / issues / sheets
-│   ├── validate    ★ Document validation
-│   ├── refresh     ★ Refresh formulas / pivot tables
-│   ├── conditional-format-* ★ Conditional formatting
-│   ├── data-validation-* ★ Data validation
-│   ├── sparkline-add ★ Sparklines
-│   ├── get         ★ Path addressing: /sheet["Sheet1"]/cell["A1"]
 │   └── export-csv
 ├── impress         PPT presentations
 │   ├── new / info
 │   ├── slide-list / slide-add / slide-delete
 │   ├── text-set / text-get / image-insert
-│   ├── view        ★ Semantic views: summary / issues / slides
-│   ├── validate    ★ Document validation
-│   ├── refresh     ★ Refresh links
-│   ├── get         ★ Path addressing: /slide[1]/shape[2]
 │   └── export-pdf
 ├── pdf             PDF processing
 │   ├── info
@@ -126,20 +112,11 @@ wps
 ├── export          Format conversion
 │   ├── convert
 │   └── batch
-├── resident        ★ Resident mode: keep COM process alive for faster operations
-│   ├── start / stop / status / sessions
-│   └── open / close
-├── mcp             ★ MCP server: expose operations via JSON-RPC for AI Agents
-│   ├── serve / install / status
-├── batch           ★ Batch commands: JSON array bulk execution
-├── dump            ★ Document serialization: generate replayable batch JSON
-├── install         ★ AI tool integration: auto-install SKILL.md and MCP config
-│   ├── skill / mcp / all-tools
 ├── version         Print version info
 └── doctor          Environment diagnostics
 ```
 
-All commands support `--json` for AI-friendly structured output:
+All commands support `--json` / `-j` for AI-friendly structured output:
 
 ```json
 { "success": true, "command": "calc.cell_get", "data": {"ref": "C12", "value": 285600} }
@@ -164,6 +141,7 @@ On error:
 |----:|---------|
 | 0  | Success |
 | 1  | Generic error |
+| 2  | Command-line usage error |
 | 10 | WPS not installed / detected |
 | 11 | Session management error |
 | 20 | File operation failed |
@@ -175,129 +153,6 @@ On error:
 | 61 | Partial batch failure |
 
 ---
-
-## Claude Code Skill
-
-wps-cli is a standard **Claude Code Skill** — once installed, Claude Code automatically loads knowledge of all 76 commands when you need to work with Office documents.
-
-### 3-Step Install
-
-```bash
-pip install wps-cli                          # Step 1: Install CLI
-wps install all-tools -t claude             # Step 2: Install Skill + MCP to Claude Code
-# Step 3: Restart Claude Code, then say "generate a sales report in Excel"
-```
-
-Claude Code can then auto-execute:
-
-| You say | Claude Code executes |
-|---------|---------------------|
-| "Fill this contract template with client info" | `wps writer merge` template fill |
-| "Analyze this Excel sales data and make a chart" | `wps calc chart-create` |
-| "Merge these three PDFs" | `wps pdf merge` |
-| "Convert all docx files to PDF" | `wps export batch` |
-| "Check this document for issues" | `wps writer validate` |
-
-### Skill Package Structure
-
-```
-skills/wps-cli/
-├── SKILL.md                    # Entry: decision tree + core concepts + usage notes
-└── references/
-    ├── commands.md             # 76 commands quick reference
-    ├── patterns.md             # 8 common patterns (template fill/reports/batch...)
-    ├── mcp.md                  # MCP server setup & 27 tools
-    └── json-schema.md          # JSON output format, error schema, exit codes
-```
-
-### 11 Supported AI Tools
-
-`wps install` one-click installs to Claude Code / Cursor / VS Code / Windsurf / Codex / Hermes / MiniMax / OpenCode / NanoBot / ZeroClaw / OpenClaw.
-
-### Plugin Marketplace (optional)
-
-```bash
-/plugin marketplace add jjchen17/wps-cli
-/plugin install wps-cli
-```
-
----
-
-## MCP Server
-
-Built-in MCP (Model Context Protocol) server exposes all document operations via JSON-RPC 2.0 over stdio:
-
-```bash
-wps mcp serve                     # Start MCP stdio server
-wps mcp install --target claude   # Register with Claude Code
-wps mcp status                    # Check registration status
-```
-
-Supports Claude Code, Cursor, VS Code Copilot and all MCP-compatible AI tools.
-
-> Design reference: [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache 2.0)
-
----
-
-## Template Merge
-
-"Design once, fill N times" with `{{key}}` placeholders:
-
-```bash
-wps writer merge template.docx -o output.docx --data '{"name":"John","date":"2026-06-07"}'
-```
-
-Covers paragraphs, table cells, headers and footers. Original formatting is preserved.
-
-> Design reference: [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache 2.0) Template Merge Engine.
-
----
-
-## Resident Mode
-
-Keep COM processes alive for 5-10x faster multi-step operations:
-
-```bash
-wps resident start --port 9123      # Start background HTTP service
-wps resident open report.docx --type writer  # Open document
-wps resident sessions               # List active sessions
-wps resident stop                   # Stop service
-```
-
-Zero dependencies, stdlib http.server based.
-
-> Design reference: [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache 2.0) Resident mode.
-
----
-
-## Path Addressing Syntax
-
-Unified 1-based path syntax for precise element access:
-
-```bash
-wps writer get doc.docx "/section[1]/paragraph[3]"          # Word: section 1, paragraph 3
-wps calc get data.xlsx '/sheet["Sheet1"]/cell["C12"]'       # Excel: cell C12
-wps calc get data.xlsx '$Sheet1:A1'                         # Excel shorthand
-wps impress get pres.pptx "/slide[1]/shape[2]"              # PPT: slide 1, shape 2
-```
-
-> Design reference: [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache 2.0) path addressing.
-
----
-
-## Semantic Views & Diagnostics
-
-Get document summaries or detect issues in one command:
-
-```bash
-wps writer view report.docx summary   # Structure overview
-wps writer view report.docx issues    # Detect: missing alt text, formula errors, etc.
-wps writer view report.docx outline   # Heading outline
-```
-
-Enables AI Agent self-healing: edit → diagnose → fix → re-diagnose.
-
-> Design reference: [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (Apache 2.0) L1 Read layer & `view issues`.
 
 ## Security
 
@@ -316,29 +171,29 @@ See [SECURITY.md](SECURITY.md) for the full policy.
 ## Architecture
 
 ```
-CLI layer (Typer)
+CLI layer (Zig argument parsing / help_texts)
     │
     ▼
-Service layer
+Service layer (src/services/*.zig)
     │
     ▼
-COM backend (abstract base + WPS impl)
+COM layer (src/com.zig, direct ole32/oleaut32 calls)
     │
     ▼
 WPS Office desktop
 ```
 
-The COM backend is pluggable — replacing it with a LibreOffice/WebOffice backend is on the roadmap.
+Single executable, zero third-party runtime dependencies. The CLI layer handles argument parsing and output formatting, the service layer implements Writer / Calc / Impress / PDF / Export operations, and the COM layer talks to the WPS process.
 
 ---
 
 ## Develop
 
 ```bash
-git clone https://github.com/jjchen17/wps-cli.git
+git clone https://github.com/WXjzcccc/wps-cli.git
 cd wps-cli
-pip install -e ".[dev]"
-pytest
+zig build
+zig build test
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -347,7 +202,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Feedback
 
-Open an [Issue](https://github.com/jjchen17/wps-cli/issues) or email **[948881912@qq.com](mailto:948881912@qq.com)**.
+Open a [GitHub Issue](https://github.com/WXjzcccc/wps-cli/issues) to report problems or suggest improvements.
 
 ## License
 
